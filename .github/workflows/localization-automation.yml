@@ -1,13 +1,13 @@
 # Org override for weni-ai (see docs/decisions.md, decision 14) of
 # templates/workflows/localization-automation.yml. Copied from
-# weni-ai/vtex-loc-automation/.github/workflows/examples/consumer-localization-automation.yml
+# vtex/vtex-loc-automation/.github/workflows/examples/consumer-localization-automation.yml
 # (identical to vtex/localization-tools/localization-automation/weni-ai-setup/.github/workflows/examples/).
 #
 # Why an override: weni-ai is NOT in the VTEX GitHub Enterprise, so its repositories
 # cannot resolve `uses:` references to the internal vtex/localization-tools. The
 # Localization team mirrors the pieces consumed via `uses:` (reusable lock workflow,
-# lock composite action, mint + dispatch actions) in the in-org host
-# weni-ai/vtex-loc-automation. Only the `uses:` paths change; the ticket/Jira/Crowdin/
+# lock composite action, mint + dispatch actions) in the public host
+# vtex/vtex-loc-automation. Only the `uses:` paths change; the ticket/Jira/Crowdin/
 # agent pipeline still runs on vtex/localization-tools (`repository:` of the mint and
 # `target_repository:` of the dispatch stay `vtex/localization-tools`).
 #
@@ -43,7 +43,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: weni-ai/vtex-loc-automation/.github/workflows/localization-lock.yml@main
+    uses: vtex/vtex-loc-automation/.github/workflows/localization-lock.yml@main
 
   ticket:
     if: >-
@@ -138,7 +138,7 @@ jobs:
 
       - name: Mint GitHub App token
         id: app-token
-        uses: weni-ai/vtex-loc-automation/.github/actions/mint-loc-github-app-token@main
+        uses: vtex/vtex-loc-automation/.github/actions/mint-loc-github-app-token@main
         with:
           repository: vtex/localization-tools
           app-id: ${{ env.LOC_GITHUB_APP_ID }}
@@ -157,7 +157,7 @@ jobs:
           } >> "${GITHUB_ENV}"
 
       - name: Dispatch ticket to localization-tools
-        uses: weni-ai/vtex-loc-automation/.github/actions/dispatch-loc-ticket@main
+        uses: vtex/vtex-loc-automation/.github/actions/dispatch-loc-ticket@main
         with:
           token: ${{ steps.app-token.outputs.token }}
           target_repository: vtex/localization-tools
