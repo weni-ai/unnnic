@@ -49,5 +49,7 @@
     }
   },
   "search": "Buscar",
-  "without_results": "Nenhum resultado encontrado"
+  "without_results": "Nenhum resultado encontrado",
+  "collapse": "Agrupar",
+  "expand": "Expandir"
 }
