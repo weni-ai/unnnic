@@ -5,11 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-# Unreleased
+# 3.37.0 (2026-12-21)
 
 ### Added
 
 - **UnnnicMultiSelect**: optional `children` on options (one level) with parent/child selection, tree-aware search, keyboard navigation (ArrowRight / ArrowLeft / Space) and ARIA tree roles.
+- **UnnnicMultiSelect**: scoped `#option` slot (`option`, `label`, `active`, `focused`, `index`) to render custom content, such as an `UnnnicTag`, as the label of each option, in flat and tree modes.
+- **UnnnicCheckbox**: `#label` slot to render custom content inside the checkbox label.
 
 ### Changed
 
