@@ -10,6 +10,6 @@ COPY . .
 
 RUN npm run build-storybook
 
-FROM nginxinc/nginx-unprivileged:1
+FROM ghcr.io/nginx/nginx-unprivileged:1-alpine
 
 COPY --from=builder /home/app/storybook-static /usr/share/nginx/html/
